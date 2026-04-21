@@ -1376,13 +1376,17 @@
             
             drawBackground();
             
-            enemies.forEach(enemy => enemy.draw());
-            
-            player.draw();
-            
-            particles.forEach(p => p.draw());
-            
-            floatingTexts.forEach(t => t.draw());
+            if (gameState === GameState.PLAYING) {
+                enemies.forEach(enemy => enemy.draw());
+                
+                if (player) {
+                    player.draw();
+                }
+                
+                particles.forEach(p => p.draw());
+                
+                floatingTexts.forEach(t => t.draw());
+            }
             
             ctx.restore();
         }
